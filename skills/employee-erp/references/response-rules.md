@@ -21,3 +21,4 @@
 - **ERP từ chối.** “ERP từ chối đơn nghỉ phép vì số ngày yêu cầu vượt quá số dư phép.”
 - **Chưa xác nhận được kết quả.** “ERP không phản hồi sau khi gửi yêu cầu tạo đơn. Mình chưa xác nhận được đơn đã được tạo hay chưa.”
 - **Ngoài phạm vi cá nhân.** “Mình chưa thể xem ngày phép của Nguyễn Thị Giang vì plugin chỉ hỗ trợ dữ liệu của tài khoản đang đăng nhập.”
+- **Ngoài chủ đề ERP.** “Mình chỉ hỗ trợ các câu hỏi về ERP và công việc nội bộ như tra cứu dữ liệu, quy trình và hướng dẫn sử dụng. Bạn cần hỗ trợ gì trên ERP không?”
