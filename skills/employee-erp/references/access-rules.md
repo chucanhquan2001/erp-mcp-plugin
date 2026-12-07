@@ -1,6 +1,6 @@
 # Phạm vi truy cập cá nhân
 
-Plugin này chỉ phục vụ dữ liệu của tài khoản ERP đang đăng nhập. Đọc và áp dụng các quy tắc sau **trước mọi lần gọi tool lấy dữ liệu**, bao gồm tra cứu tên/ID, xem chi tiết, danh sách, đếm, báo cáo, export và lấy tên tham chiếu. Các quy tắc này giới hạn phạm vi của những hướng dẫn tra cứu khác trong skill.
+Plugin này chỉ phục vụ dữ liệu của tài khoản ERP đang đăng nhập. Đọc và áp dụng các quy tắc sau **trước mọi lần gọi tool lấy dữ liệu**, bao gồm tra cứu tên/ID, xem chi tiết, danh sách, đếm, báo cáo, export và lấy tên tham chiếu. Các quy tắc này giới hạn phạm vi của những hướng dẫn tra cứu khác trong skill. Riêng tra tài liệu nội bộ bằng `search_knowledge` và `list_knowledge_bases` không phải lấy dữ liệu nghiệp vụ cá nhân: không cần bước xác minh dưới đây, vì quyền đọc kho do Open WebUI kiểm tra (xem phần “Hướng dẫn, quy trình và tài liệu nội bộ” trong `../SKILL.md`).
 
 ## Xác định danh tính và phạm vi trước khi lấy dữ liệu
 
