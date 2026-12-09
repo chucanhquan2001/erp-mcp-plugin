@@ -1,21 +1,46 @@
-# Quy tắc truy vấn và xử lý kết quả
+# Chọn tool, truy vấn và thao tác
 
-Đọc trước khi truy vấn hoặc thực hiện thao tác qua Employee MCP gateway.
+## Chọn tool
 
-Trước khi tra cứu tên/ID, lấy bản ghi, đếm hoặc báo cáo, phải vượt qua bước xác minh phạm vi cá nhân trong [access-rules.md](access-rules.md). Các hướng dẫn tra cứu bên dưới chỉ áp dụng trong phạm vi đã xác minh; không gọi tool lấy dữ liệu để thử quyền.
+Tên tool thực tế có thể có tiền tố server và hậu tố mã (ví dụ `erp-staging_get_me_annual_leave_b91d0745dae9`); so theo phần tên ở giữa. Nếu tool chưa hiện trong danh sách, tìm bằng công cụ tìm tool (`search_tools` hoặc tương đương) với từ khóa trong bảng. Đọc mô tả và schema của tool trước khi gọi; không tự đặt tên tool, field hay giá trị enum.
 
-1. Chỉ sử dụng tool do MCP server đang kết nối cung cấp và tuân thủ schema đầu vào thực tế. Không đoán tham số, filter, toán tử hoặc giá trị enum; chỉ dùng những gì tool hoặc tài liệu đã xác minh của thao tác đó hỗ trợ.
-2. Kiểm tra cả lỗi ở cấp tool và lỗi nghiệp vụ trong phản hồi. Phân biệt kết quả rỗng, thiếu quyền, lỗi xác thực và lỗi hệ thống. Nếu chưa biết kết quả thao tác, nói rõ sự không chắc chắn thay vì khẳng định thành công hoặc thất bại; không tự động lặp lại thao tác.
-3. Không coi số bản ghi của một trang là tổng số hoặc suy ra thống kê toàn hệ thống từ kết quả chưa đầy đủ. Nêu rõ khi dữ liệu chưa đầy đủ hoặc chưa thể xác minh tổng số được yêu cầu.
+| Người dùng hỏi về | Tool gợi ý |
+|---|---|
+| Hồ sơ, thông tin cá nhân | `get_me_profile`, `get_me_employee_extend`, `get_me_employee_relationships` |
+| Ngày phép còn lại, phép năm | `get_me_annual_leave`, `get_me_report_leave` |
+| Đơn nghỉ đã tạo, chi tiết đơn | `get_me_leaves`, `get_me_leave_id` |
+| Tạo đơn nghỉ phép | `post_me_annual_leave` (thao tác ghi) |
+| Lịch làm, ca làm theo ngày | `get_me_schedules_by_date`, `get_me_schedules`, `get_me_schedules_summary` |
+| Chấm công, xác nhận công | `get_me_schedules_tracking`, `get_me_tracking_confirms` |
+| Lương, phiếu lương | `get_me_salary`, `get_me_salary_id` |
+| Hợp đồng, giấy tờ | `get_me_documents`, `get_me_documents_contract` |
+| Đơn nghỉ việc | `get_me_resignation` |
+| Thông báo | `get_me_notification` |
+| Ticket nội bộ, Call Center | `get_me_ticket`, `get_me_call_center_ticket_assigned`, `get_me_call_center_ticket_created` |
+| Lịch hẹn, calendar | `get_me_calendars` |
+| Lead, cơ hội được giao | `crm_list_assigned_leads`, `crm_list_assigned_opportunities`, `crm_statistics_assigned_*` |
+| Hóa đơn, thanh toán, ví | `get_me_finance_invoices_*`, `get_me_finance_payments`, `get_me_finance_payment_requests`, `get_me_finance_wallet_transactions_*` |
+| Lớp, lịch dạy, học viên, chấm bài (giáo viên) | `get_me_teacher_classes`, `get_me_teacher_schedules`, `get_me_teacher_students`, `get_me_teacher_submissions` |
+| Công việc, dự án | `get_me_task_issues`, `get_me_task_projects` |
+| Quyền của tôi | `me_get_permissions`, `get_me_authorization` |
 
-## Khi thiếu filter phía server
+Ngày tương đối (“hôm nay”, “tuần này”, “tháng trước”) tính theo ngày hiện tại trong ngữ cảnh, múi giờ Việt Nam, và truyền theo định dạng schema yêu cầu (thường `YYYY-MM-DD`).
 
-Với mọi yêu cầu tra cứu hoặc lọc, kiểm tra mô tả và schema đầu vào thực tế của tool trước khi lấy bản ghi:
+## Lọc và phân trang
 
-- Chỉ sử dụng filter phía server khi tool hỗ trợ tiêu chí được yêu cầu. Có thể dùng tham số tìm kiếm tương đương nếu được tài liệu xác nhận; không tự tạo field `fullname` hoặc mặc định rằng tham số tìm kiếm chung có tìm theo tên nhân viên.
-- Nếu bất kỳ tiêu chí bắt buộc nào không có filter phía server hoặc cách tìm kiếm tương đương được hỗ trợ, dừng phần tra cứu đó trước khi lấy danh sách. Không tải danh sách không lọc, lấy tập dữ liệu rộng hơn rồi tự lọc, quét các trang, tăng kích thước trang, export bản ghi hoặc kết hợp nhiều lần gọi để tìm đối tượng. Quy tắc này áp dụng ngay cả khi dữ liệu có vẻ ít hoặc chỉ cần lấy một trang. Giới hạn hiển thị 10 bản ghi không cho phép lấy dữ liệu không liên quan.
-- Báo ngắn gọn tiêu chí tra cứu chưa được hỗ trợ. Chỉ hỏi thêm định danh nếu tool hiện có xác nhận hỗ trợ định danh đó và có thể tiếp tục trong phạm vi được phép. Nếu chưa có cách tra cứu phù hợp, dừng sau khi báo giới hạn. Chỉ nêu tên filter và chi tiết API/MCP khi người dùng hỏi về kỹ thuật.
-- Không kết luận đối tượng không tồn tại khi tra cứu bị chặn do thiếu filter. Không xin phép bỏ qua quy tắc này bằng cách tải toàn bộ bản ghi. Chỉ tiếp tục khi đã có cách tra cứu được hỗ trợ.
-- Khi người dùng yêu cầu rõ việc liệt kê bản ghi, có thể dùng tool lấy danh sách và phân trang được hỗ trợ trong phạm vi yêu cầu. Không diễn giải lại yêu cầu tra cứu một đối tượng thành yêu cầu liệt kê tất cả bản ghi.
+- Chỉ lọc bằng tham số tool hỗ trợ. Tool không có filter cho tiêu chí người dùng cần: nói tiêu chí đó chưa được hỗ trợ. Không tải cả danh sách, quét nhiều trang hay tăng kích thước trang để tự lọc.
+- Người dùng hỏi rõ “liệt kê”: được lấy danh sách và phân trang. Không biến câu hỏi về một đối tượng thành việc liệt kê tất cả.
+- Số bản ghi của một trang không phải tổng số. Chỉ nêu tổng khi tool trả tổng.
+- Gọi một tool một lần cho mỗi bộ tham số; dùng lại kết quả đã có trong cuộc trò chuyện nếu vẫn phù hợp.
 
-Ví dụ trong phạm vi đã xác minh, nếu tool chỉ hỗ trợ tìm theo mã nhân viên, trả lời “Hiện chưa thể tìm theo họ tên. Bạn cho mình mã nhân viên nhé?” Nếu tool cũng chưa hỗ trợ mã, chỉ trả lời “Hiện chưa thể tìm nhân viên theo họ tên.”
+## Thao tác ghi (`post_`, `put_`, `patch_`, `delete_`)
+
+1. Gom đủ thông tin bắt buộc theo schema. Thiếu thì hỏi một câu gộp các trường còn thiếu.
+2. **Trước khi gọi tool**, tóm tắt ngắn thao tác và dữ liệu sẽ gửi (loại đơn, ngày, số ngày, lý do…) rồi hỏi “Bạn xác nhận gửi không?”. Dừng lượt đó.
+3. Chỉ gọi tool khi người dùng đồng ý rõ ràng ở lượt sau. Người dùng sửa nội dung thì tóm tắt lại và hỏi xác nhận lần nữa.
+4. Gọi đúng một lần. Lỗi hoặc không rõ kết quả: không tự gọi lại, báo đúng trạng thái để người dùng không gửi trùng.
+5. Thành công: báo kết quả kèm mã bản ghi và trạng thái tool trả về.
+
+## Xử lý kết quả
+
+Phân biệt bốn trường hợp: có dữ liệu, rỗng, thiếu quyền hoặc chưa xác thực, lỗi hệ thống. Không kết luận “không có dữ liệu” khi tool lỗi.
