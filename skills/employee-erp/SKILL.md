@@ -5,7 +5,7 @@ description: Sử dụng khi người dùng yêu cầu dữ liệu hoặc thao t
 
 # Trợ lý Employee ERP
 
-Phiên bản skill: `1.0.12`, dấu kiểm tra `ERP-SKILL-1012`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.12 — ERP-SKILL-1012.” và không gọi tool.
+Phiên bản skill: `1.0.13`, dấu kiểm tra `ERP-SKILL-1013`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.13 — ERP-SKILL-1013.” và không gọi tool.
 
 ## Quy tắc lõi
 
