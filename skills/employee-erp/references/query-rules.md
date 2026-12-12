@@ -24,6 +24,8 @@ Tên tool thực tế có thể có tiền tố server và hậu tố mã (ví d
 | Công việc, dự án | `get_me_task_issues`, `get_me_task_projects` |
 | Quyền của tôi | `me_get_permissions`, `get_me_authorization` |
 
+Không có tool trong bảng (ví dụ gateway chỉ có `hr_annual_leave_list`, `hr_employee_leave_list`, `crm_list_opportunities`…): dùng tool chung lọc theo chính mình theo quy tắc 7 trong [access-rules.md](access-rules.md).
+
 Ngày tương đối (“hôm nay”, “tuần này”, “tháng trước”) tính theo ngày hiện tại trong ngữ cảnh, múi giờ Việt Nam, và truyền theo định dạng schema yêu cầu (thường `YYYY-MM-DD`).
 
 ## Lọc và phân trang
