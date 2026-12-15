@@ -1,0 +1,42 @@
+# Push lên main có sửa skills/ thì đồng bộ skill sang Open WebUI.
+# Cần khai báo trong Settings → Secrets and variables → Actions:
+#   secret   OPENWEBUI_API_KEY  API key (sk-...) của tài khoản có quyền sửa skill
+#   variable OPENWEBUI_URL      ví dụ https://open-webui.ebomb.edu.vn
+name: Sync skills to Open WebUI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/sync_openwebui_skills.py"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Chỉ so sánh, không ghi lên Open WebUI"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-openwebui-skills
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync skills
+        env:
+          OPENWEBUI_URL: ${{ vars.OPENWEBUI_URL }}
+          OPENWEBUI_API_KEY: ${{ secrets.OPENWEBUI_API_KEY }}
+        run: python3 scripts/sync_openwebui_skills.py ${{ inputs.dry_run && '--dry-run' || '' }}

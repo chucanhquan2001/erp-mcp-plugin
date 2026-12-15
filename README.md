@@ -30,6 +30,21 @@ Kiểm tra bản `1.0.13`: sau khi đồng bộ marketplace, mở cuộc trò ch
 3. Push bản đã kiểm tra lên nhánh `main` của repository GitHub.
 4. Kiểm tra marketplace trên Claude đã đồng bộ phiên bản mới.
 
+## Đồng bộ skill sang Open WebUI
+
+Mỗi lần push lên `main` có sửa `skills/`, workflow `.github/workflows/sync-openwebui-skills.yml` gửi toàn bộ file của từng skill (`SKILL.md` và `references/`) lên Open WebUI → Workspace → Skills. Id skill trên Open WebUI là tên thư mục, ví dụ `employee-erp`. Repo là bản gốc: sửa tay trên Open WebUI sẽ bị ghi đè ở lần sync sau; Open WebUI giữ lịch sử phiên bản nên vẫn xem lại hoặc khôi phục được.
+
+Cấu hình một lần trong **Settings → Secrets and variables → Actions** của repository:
+
+- Secret `OPENWEBUI_API_KEY`: API key (`sk-...`) của tài khoản có quyền sửa skill.
+- Variable `OPENWEBUI_URL`: `https://open-webui.ebomb.edu.vn`.
+
+Chạy tay hoặc kiểm tra trước: tab **Actions → Sync skills to Open WebUI → Run workflow** (có tuỳ chọn dry-run), hoặc ở máy:
+
+```bash
+OPENWEBUI_URL=https://open-webui.ebomb.edu.vn OPENWEBUI_API_KEY=sk-... python3 scripts/sync_openwebui_skills.py --dry-run
+```
+
 File `.claude-plugin/marketplace.json` khai báo plugin tại thư mục gốc bằng `source: "./"`; không cần nhân đôi thư mục plugin. Cấu hình kết nối không chứa thông tin đăng nhập của nhân viên.
 
 ## Điểm kết nối MCP
