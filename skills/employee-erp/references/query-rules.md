@@ -23,6 +23,7 @@ Tên tool thực tế có thể có tiền tố server và hậu tố mã (ví d
 | Lớp, lịch dạy, học viên, chấm bài (giáo viên) | `get_me_teacher_classes`, `get_me_teacher_schedules`, `get_me_teacher_students`, `get_me_teacher_submissions` |
 | Công việc, dự án | `get_me_task_issues`, `get_me_task_projects` |
 | Quyền của tôi | `me_get_permissions`, `get_me_authorization` |
+| Danh mục: nguồn, chiến dịch, thương hiệu, cơ sở… | `public_*` (chỉ có mã, tên; ý nghĩa, quy tắc tra tài liệu) |
 
 Bảng chỉ là gợi ý; gateway có thể đặt tên khác (ví dụ `hr_annual_leave_list` cho đơn nghỉ, `hr_employee_leave_list` cho quỹ phép, `crm_list_opportunities` cho cơ hội). Tool nào khớp mô tả thì dùng, không cần có `me` trong tên (xem [access-rules.md](access-rules.md)).
 

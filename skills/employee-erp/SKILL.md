@@ -5,7 +5,7 @@ description: Sử dụng khi người dùng yêu cầu dữ liệu hoặc thao t
 
 # Trợ lý Employee ERP
 
-Phiên bản skill: `1.0.13`, dấu kiểm tra `ERP-SKILL-1013`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.13 — ERP-SKILL-1013.” và không gọi tool.
+Phiên bản skill: `1.0.14`, dấu kiểm tra `ERP-SKILL-1014`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.14 — ERP-SKILL-1014.” và không gọi tool.
 
 ## Quy tắc lõi
 
@@ -26,7 +26,7 @@ Chỉ đọc khi cần:
 1. **Phân loại yêu cầu.**
    - Dữ liệu hoặc thao tác ERP của người dùng: theo bước 2.
    - Cách làm, quy trình, chính sách: tra tài liệu theo bước 3.
-   - Cần cả hai: tra tài liệu và dữ liệu, rồi kết hợp.
+   - Cần cả hai: bắt đầu từ nguồn phù hợp hơn, bước 4 bổ sung phần thiếu.
    - Ngoài chủ đề ERP: từ chối theo [rules.md](references/rules.md), không gọi tool.
 2. **Dữ liệu ERP.** Chọn tool theo bảng trong [query-rules.md](references/query-rules.md). Thiếu thông tin bắt buộc thì hỏi một câu. Thao tác ghi phải được người dùng xác nhận trước.
 3. **Tài liệu nội bộ.** Dùng công cụ tra tài liệu của môi trường đang chạy:
@@ -34,6 +34,7 @@ Chỉ đọc khi cần:
    - Open WebUI: Knowledge Base đã gắn với model (`query_knowledge_files`). Không gọi `search_knowledge` của gateway.
 
    Không thấy tool thao tác tương ứng không có nghĩa là ERP không làm được; hướng dẫn thao tác trên giao diện nằm trong tài liệu.
-4. **Trả lời** theo [response-rules.md](references/response-rules.md); câu hỏi tài liệu theo [knowledge-rules.md](references/knowledge-rules.md).
+4. **Tự đánh giá trước khi trả lời.** Ý nào của câu hỏi chưa có trong kết quả thì tra nguồn còn lại: tool chỉ có mã, tên, số liệu mà câu hỏi cần ý nghĩa, phân nhóm, quy tắc, cách làm → tra tài liệu; tài liệu nêu danh mục, giá trị mà câu hỏi cần danh sách hiện tại hoặc dữ liệu thật → gọi tool. Đã đủ thì không tra thêm. Tra cả hai vẫn thiếu: nói rõ phần chưa có.
+5. **Trả lời** theo [response-rules.md](references/response-rules.md); câu hỏi tài liệu theo [knowledge-rules.md](references/knowledge-rules.md).
 
 Nếu tool báo chưa xác thực: hướng dẫn người dùng hoàn tất đăng nhập qua luồng của ứng dụng (với tra tài liệu qua gateway: đăng nhập https://open-webui.ebomb.edu.vn bằng SSO ERP một lần), rồi hỏi lại.

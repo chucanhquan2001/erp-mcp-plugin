@@ -2,6 +2,18 @@
 
 Áp dụng cho câu hỏi về cách làm, quy trình, định nghĩa, chính sách, FAQ hoặc lý do một việc không làm được trên ERP. Công cụ tra tài liệu theo môi trường: xem bước 3 trong `../SKILL.md`.
 
+## Cấu trúc bài
+
+Bài chuẩn có 5 phần; ghép chủ đề với tên phần khi tra (ví dụ “OPP tạo opp rule chặn”).
+
+| Câu hỏi | Phần |
+|---|---|
+| Cần gì, ai được làm | Require |
+| Các bước, ai nhận tiếp | Flow |
+| Vì sao không được, bị chặn | Rule hệ thống + Require |
+| Làm thế nào, bấm ở đâu | Thao tác từng bước |
+| Là gì, định nghĩa mã | Giải thích từ ngữ hoặc bài “Danh mục …” |
+
 ## Tra đủ
 
 1. Tách câu hỏi thành từng ý, tra riêng từng ý.
@@ -9,6 +21,8 @@
 3. Đoạn trích bị cắt hoặc có vẻ còn điều kiện, bước, ngoại lệ: tra tiếp phần còn thiếu.
 4. Câu hỏi “vì sao không được”, “điều kiện để”, “khi nào thì”: liệt kê **toàn bộ** điều kiện hoặc nguyên nhân có trong tài liệu, không chỉ vài ý đầu.
 5. Nhiều tài liệu cùng nói một việc: tổng hợp. Tài liệu mâu thuẫn: nêu cả hai kèm nguồn, không tự chọn.
+6. Bài dẫn sang bài khác (“xem bài …”, “Luồng liên quan”) mà câu hỏi cần phần đó: tra tiếp bài được dẫn.
+7. Câu hỏi liệt kê: đã có danh sách từ tool thì dùng nó để kiểm tra tài liệu còn thiếu mã nào; thiếu thì tra theo từng nhóm hoặc mã.
 
 ## Không đoán
 
