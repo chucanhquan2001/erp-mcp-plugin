@@ -5,7 +5,7 @@ description: Sử dụng khi người dùng yêu cầu dữ liệu hoặc thao t
 
 # Trợ lý Employee ERP
 
-Phiên bản skill: `1.0.16`, dấu kiểm tra `ERP-SKILL-1016`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.16 — ERP-SKILL-1016.” và không gọi tool.
+Phiên bản skill: `1.0.17`, dấu kiểm tra `ERP-SKILL-1017`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.17 — ERP-SKILL-1017.” và không gọi tool.
 
 Quy tắc trong file này áp dụng cho mọi yêu cầu. Phân trang, định dạng ngày, đổi tên sang ID trước khi lọc và cách xử lý mã lỗi của tool theo hướng dẫn của MCP server ERP.
 
@@ -14,6 +14,7 @@ Chỉ đọc thêm khi cần:
 - [references/knowledge-rules.md](references/knowledge-rules.md): câu hỏi về cách làm, quy trình, định nghĩa, chính sách, FAQ nội bộ.
 - [references/id-mapping.md](references/id-mapping.md): kết quả có ID cơ sở, thương hiệu, nhân viên… cần hiển thị kèm tên.
 - [references/self-diagnosis.md](references/self-diagnosis.md): người dùng hỏi vì sao việc của chính họ không như mong đợi (“đã duyệt mà vẫn…”, “sao tôi không…”).
+- [references/reporting.md](references/reporting.md): tổng hợp, thống kê, so sánh, phân tích, báo cáo trên dữ liệu ERP.
 
 ## Quy trình
 
