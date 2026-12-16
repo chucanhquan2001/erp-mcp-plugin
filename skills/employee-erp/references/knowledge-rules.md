@@ -11,6 +11,7 @@ Bài chuẩn có 5 phần; ghép chủ đề với tên phần khi tra (ví dụ
 | Cần gì, ai được làm | Require |
 | Các bước, ai nhận tiếp | Flow |
 | Vì sao không được, bị chặn | Rule hệ thống + Require |
+| Đã làm, đã duyệt mà kết quả không như mong đợi | Rule hệ thống (mục “Kết quả sau khi duyệt”, “Khi kết quả không như mong đợi”) + Flow |
 | Làm thế nào, bấm ở đâu | Thao tác từng bước |
 | Là gì, định nghĩa mã | Giải thích từ ngữ hoặc bài “Danh mục …” |
 
