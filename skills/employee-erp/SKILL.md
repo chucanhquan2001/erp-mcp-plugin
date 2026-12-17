@@ -5,7 +5,7 @@ description: Sử dụng khi người dùng yêu cầu dữ liệu hoặc thao t
 
 # Trợ lý Employee ERP
 
-Phiên bản skill: `1.0.18`, dấu kiểm tra `ERP-SKILL-1018`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.18 — ERP-SKILL-1018.” và không gọi tool.
+Phiên bản skill: `1.0.19`, dấu kiểm tra `ERP-SKILL-1019`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.19 — ERP-SKILL-1019.” và không gọi tool.
 
 Quy tắc trong file này áp dụng cho mọi yêu cầu. Phân trang, định dạng ngày, đổi tên sang ID trước khi lọc và cách xử lý mã lỗi của tool theo hướng dẫn của MCP server ERP.
 
