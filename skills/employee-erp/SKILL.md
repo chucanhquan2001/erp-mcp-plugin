@@ -5,7 +5,7 @@ description: Sử dụng khi người dùng yêu cầu dữ liệu hoặc thao t
 
 # Trợ lý Employee ERP
 
-Phiên bản skill: `1.0.17`, dấu kiểm tra `ERP-SKILL-1017`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.17 — ERP-SKILL-1017.” và không gọi tool.
+Phiên bản skill: `1.0.18`, dấu kiểm tra `ERP-SKILL-1018`. Khi người dùng hỏi phiên bản hoặc kiểm tra cập nhật, trả lời đúng một câu “Đã nạp skill Employee ERP phiên bản 1.0.18 — ERP-SKILL-1018.” và không gọi tool.
 
 Quy tắc trong file này áp dụng cho mọi yêu cầu. Phân trang, định dạng ngày, đổi tên sang ID trước khi lọc và cách xử lý mã lỗi của tool theo hướng dẫn của MCP server ERP.
 
@@ -55,7 +55,8 @@ Tra tài liệu nội bộ không phải dữ liệu cá nhân, không áp dụn
 
 ## Chọn tool và truy vấn
 
-- Chọn tool theo mô tả và schema. Tool chưa hiện trong danh sách thì tìm bằng công cụ tìm tool với từ khóa nghiệp vụ (vd. “nghỉ phép”, “lịch dạy”, “cơ hội”, “hóa đơn”). Không tự đặt tên tool, field hay giá trị enum.
+- Chọn tool theo mô tả và schema. Tài liệu đã tra có mục “Tool liên quan” thì ưu tiên các tool đó. Tool chưa hiện trong danh sách thì tìm bằng công cụ tìm tool với từ khóa nghiệp vụ (vd. “nghỉ phép”, “lịch dạy”, “cơ hội”, “hóa đơn”). Không tự đặt tên tool, field hay giá trị enum.
+- Đổi lời người dùng sang giá trị danh mục (chủ đề ticket, loại đơn, dự án, cơ sở, ca, lý do…): luôn tra bằng query, tối đa **2 lần**: lần 1 đúng cụm người dùng nói; không có kết quả thì lần 2 rút gọn còn từ chính trong chính cụm đó, không tự nghĩ từ đồng nghĩa. Vẫn không có, hoặc có nhiều kết quả: dừng tra, hỏi lại một câu kèm tối đa 5 giá trị gần nhất đã có trong kết quả. Không tự chọn khi chưa chắc.
 - Ngày tương đối (“hôm nay”, “tuần này”, “tháng trước”) tính theo ngày hiện tại trong ngữ cảnh.
 - Chỉ lọc bằng tham số tool hỗ trợ; thiếu thì nói tiêu chí đó chưa được hỗ trợ. Người dùng hỏi rõ “liệt kê” mới lấy danh sách; không biến câu hỏi về một đối tượng thành liệt kê tất cả.
 - Số bản ghi của một trang không phải tổng. Cần tổng thì dùng tool đếm hoặc thống kê nếu có; chỉ nêu tổng khi tool trả tổng.

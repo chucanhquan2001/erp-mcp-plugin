@@ -15,6 +15,8 @@ Bài chuẩn có 5 phần; ghép chủ đề với tên phần khi tra (ví dụ
 | Làm thế nào, bấm ở đâu | Thao tác từng bước |
 | Là gì, định nghĩa mã | Giải thích từ ngữ hoặc bài “Danh mục …” |
 
+Mục “Tool liên quan – <chủ đề>” (cuối bài): ưu tiên dùng các tool đó khi cần dữ liệu ERP cho chủ đề này, bỏ tool ở dòng “Không dùng”. Không nêu tên tool trong câu trả lời. Tool có trong tài liệu không có nghĩa người dùng có quyền; server tự kiểm tra.
+
 ## Tra đủ
 
 1. Tách câu hỏi thành từng ý, tra riêng từng ý.

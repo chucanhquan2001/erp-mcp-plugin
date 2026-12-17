@@ -36,5 +36,6 @@ Hiển thị dạng `Cơ sở Cầu Giấy (ID 15)` hoặc hai cột mã/tên, g
 ## Khi người dùng đưa tên
 
 - Giữ nguyên cụm tên người dùng nói khi lọc.
+- Không có kết quả: tra lại tối đa một lần theo rule tra danh mục trong `../SKILL.md` (mục Chọn tool và truy vấn), rồi hỏi lại.
 - Nhiều kết quả: liệt kê tối đa 5 và hỏi chọn một lần, chưa gọi tool đích trong lượt đó.
 - Tên người khác để tra dữ liệu cá nhân của họ: từ chối theo mục Phạm vi dữ liệu trong `../SKILL.md`.
